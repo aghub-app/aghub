@@ -1,5 +1,6 @@
 import { GlobeAltIcon } from "@heroicons/react/24/solid";
 import { siGithub } from "simple-icons";
+import { cn } from "../lib/utils";
 
 interface SkillInfoCardProps {
 	name?: string;
@@ -18,7 +19,10 @@ export function SkillInfoCard({
 
 	return (
 		<div
-			className={`flex flex-col gap-2 rounded-lg bg-surface-secondary px-3 py-2.5 ${className}`}
+			className={cn(
+				"flex flex-col gap-2 rounded-lg bg-surface-secondary px-3 py-2.5",
+				className,
+			)}
 		>
 			{name && (
 				<span className="font-medium truncate text-foreground">

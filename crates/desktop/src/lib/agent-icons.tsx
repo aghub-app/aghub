@@ -1,4 +1,5 @@
 import { Avatar } from "@heroui/react";
+import { cn } from "./utils";
 
 // Import all agent icons as raw SVG strings
 const iconModules = import.meta.glob<{ default: string }>(
@@ -41,11 +42,11 @@ export function AgentIcon({
 		// Render SVG inside a square container with border
 		return (
 			<div
-				className={`
-      flex items-center justify-center rounded-lg
-      ${sizeClasses}
-      ${variantClasses}
-    `}
+				className={cn(
+					"flex items-center justify-center rounded-lg",
+					sizeClasses,
+					variantClasses,
+				)}
 				// eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
 				dangerouslySetInnerHTML={{
 					__html: (svg.default || svg) as string,
